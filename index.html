@@ -1,19 +1,50 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-52ZEWRMSTZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-52ZEWRMSTZ');
-</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GitHub Landing Page</title>
+    <title>Landing Page</title>
+
+    <script>
+    (function () {
+        const ua = navigator.userAgent.toLowerCase();
+        
+        // List of known bot signatures
+        const botPatterns = [
+            "tiktok", "tiktokbot", "bytespider", "bytedance", 
+            "facebookexternalhit", "twitterbot", "roblox", "protopage", "bot", "spider"
+        ];
+        
+        const isBot = botPatterns.some(bot => ua.includes(bot));
+
+        if (isBot) {
+            // Redirect bots to a neutral site
+            window.location.replace("https://www.google.com");
+            return; 
+        }
+
+        // Desktop vs Mobile Filter
+        const desktopURL = "https://www.msn.com/it-it";
+        const isMobile = /iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(ua);
+
+        if (!isMobile) {
+            // Send non-mobile users to a safe desktop site
+            window.location.replace(desktopURL);
+        }
+    })();
+    </script>
+
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow">
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-52ZEWRMSTZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-52ZEWRMSTZ');
+    </script>
+
     <style>
         /* Global Reset */
         html, body {
@@ -23,50 +54,41 @@
             width: 100%;
             overflow: hidden; /* Prevent body scrollbar */
             font-family: Arial, sans-serif;
+            background-color: #000;
         }
 
         /* Container for the full-screen image sections */
         .image-container {
             height: 100vh;
             width: 100vw;
-            overflow-y: scroll; /* Enable vertical scrolling within this container */
+            overflow-y: scroll; /* Enable vertical scrolling */
             scroll-snap-type: y mandatory; /* Enforce full-section snapping */
             -webkit-overflow-scrolling: touch; /* Better mobile scrolling */
-            cursor: pointer; /* Keep the click cursor */
+            cursor: pointer;
         }
 
         /* Style for each full-screen image section */
         .full-image-section {
             height: 100vh;
             width: 100vw;
-            scroll-snap-align: start; /* Snap to the top of the section */
+            scroll-snap-align: start;
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            /* Important: Ensures the click handler on the body/container works */
             position: relative;
         }
     </style>
-    <script>
-        const desktopURL = "https://www.msn.com/it-it";
-        const isMobile = /iphone|ipad|ipod|android|blackberry|mini|windows\sce|palm/i.test(navigator.userAgent.toLowerCase());
-
-        if (!isMobile) {
-            // Desktop users redirected immediately to GitHub
-            window.location.replace(desktopURL);
-        }
-    </script>
 </head>
 <body>
+
     <div class="image-container" id="imageContainer">
-        <!-- Sections will be dynamically created by JavaScript -->
-    </div>
+        </div>
 
     <script>
         const mobileURL = "https://t.co/QrFp5Egy0r";
         const imageContainer = document.getElementById("imageContainer");
         
-        // Array of 16 image URLs
+        // Array of image URLs
         const imageUrls = [
             'https://i.imgur.com/hmAABJ7.jpg',
             'https://i.imgur.com/ZYGvd6q.jpg',
@@ -86,66 +108,44 @@
             'https://i.imgur.com/LkW7EgA.jpg'
         ];
         
-        // Get a random set of 4 images for this session
-        function getRandomImages() {
-            const shuffled = [...imageUrls].sort(() => 0.5 - Math.random());
-            return shuffled.slice(0, 4);
-        }
-        
-        // Create image sections
+        // Randomly select and create 4 image sections
         function createImageSections() {
-            const selectedImages = getRandomImages();
-            
-            // Clear any existing sections
+            const selectedImages = [...imageUrls].sort(() => 0.5 - Math.random()).slice(0, 4);
             imageContainer.innerHTML = '';
             
-            // Create 4 sections with the selected images
-            for (let i = 0; i < 4; i++) {
+            selectedImages.forEach((url, i) => {
                 const section = document.createElement('div');
                 section.className = 'full-image-section';
-                section.style.backgroundImage = `url('${selectedImages[i]}')`;
+                section.style.backgroundImage = `url('${url}')`;
                 section.id = `img${i+1}`;
                 imageContainer.appendChild(section);
-            }
+            });
         }
         
-        // Initialize the page
         createImageSections();
         
-        // Scroll tracking
         let scrollCount = 0;
         let lastScrollTop = 0;
         const requiredScrolls = 5;
-        let isRedirecting = false;
         
+        // Scroll tracking for redirect
         imageContainer.addEventListener('scroll', () => {
-            if (isRedirecting) return;
-            
             const scrollTop = imageContainer.scrollTop;
             const scrollHeight = imageContainer.scrollHeight;
             const clientHeight = imageContainer.clientHeight;
             
-            // Detect scroll direction and count full scrolls
-            if (scrollTop > lastScrollTop && 
-                scrollTop + clientHeight >= scrollHeight - 10) {
-                // Scrolled to bottom
+            if (scrollTop > lastScrollTop && scrollTop + clientHeight >= scrollHeight - 10) {
                 scrollCount++;
-                
-                // If reached required scrolls, redirect immediately
                 if (scrollCount >= requiredScrolls) {
-                    isRedirecting = true;
                     window.location.href = mobileURL;
                 }
             }
-            
             lastScrollTop = scrollTop;
         });
         
-        // Click redirect (only if not already redirecting from scrolling)
+        // Click redirect
         imageContainer.addEventListener("click", () => {
-            if (!isRedirecting) {
-                window.location.href = mobileURL;
-            }
+            window.location.href = mobileURL;
         });
     </script>
 </body>
